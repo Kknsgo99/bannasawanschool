@@ -1,102 +1,145 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ระบบบริหารข้อมูลนักเรียน | โรงเรียนในสังกัด สพฐ.</title>
-<meta name="description" content="ระบบบริหารข้อมูลนักเรียนโอเพนซอร์ส สร้างด้วย Google Sheets + Apps Script + Drive + Bootstrap ใช้ฟรี ไม่ต้องมีเซิร์ฟเวอร์">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--g900:#0f3d24;--g800:#14532d;--g700:#15803d;--g100:#dcfce7;--g50:#f0f8f3;--blue:#1d4ed8;--blue-d:#1e3a8a;--orange:#c2410c;--orange-d:#9a3412;--ink:#14231b;--mut:#4b5d52}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Prompt',sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.65}
-a{color:var(--blue)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{background:#fff;border-bottom:3px solid var(--g700);position:sticky;top:0;z-index:10}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--g800);text-decoration:none}
-.mark{width:38px;height:38px;border-radius:11px;background:var(--g800);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;border:3px solid #f59e0b}
-nav a.l{margin-left:20px;color:var(--g800);text-decoration:none;font-weight:500;font-size:15px}
-.hero{background:linear-gradient(135deg,var(--g900),var(--g700));color:#fff;padding:72px 0 80px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:0 0 14px;font-weight:700}
-.hero p{font-size:19px;max-width:640px;margin:0 0 28px;color:#eafaf0}
-.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:600;text-decoration:none;font-size:17px;margin:0 12px 12px 0;border:2px solid transparent}
-.btn.o{background:var(--orange);color:#fff}.btn.o:hover{background:var(--orange-d)}
-.btn.b{background:var(--blue);color:#fff}.btn.b:hover{background:var(--blue-d)}
-.btn.w{background:#fff;color:var(--g800)}
-.chips{margin-top:18px}.chips span{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);padding:4px 14px;border-radius:99px;margin:0 8px 8px 0;font-size:14.5px}
-section{padding:64px 0}section.alt{background:var(--g50)}
-h2{font-size:30px;color:var(--g800);margin:0 0 8px}.lead{color:var(--mut);margin:0 0 32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:#fff;border:1px solid #cfe3d6;border-top:5px solid var(--g700);border-radius:14px;padding:20px;box-shadow:0 2px 6px rgba(15,61,36,.07)}
-.card h3{margin:0 0 6px;font-size:18px;color:var(--g900)}.card p{margin:0;color:var(--mut);font-size:15.5px}
-.card .ic{font-size:26px}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
-ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 62px;margin-bottom:12px;background:#fff;border:1px solid #cfe3d6;border-radius:12px}
-ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
-code{background:#e8f5ec;padding:2px 7px;border-radius:6px;font-size:.92em;color:var(--g900)}
-.note{background:#fff7ed;border-left:6px solid var(--orange);padding:16px 20px;border-radius:10px;color:#431407}
-table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #cfe3d6;padding:10px 14px;text-align:left}th{background:var(--g100);color:var(--g900)}
-footer{background:var(--g900);color:#d5ecdc;padding:28px 0;font-size:15px}
-</style>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>ระบบบริหารข้อมูลนักเรียน</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --g900:#0f3d24;--g800:#14532d;--g700:#15803d;--g100:#dcfce7;--g50:#f0f8f3;
+      --blue:#1d4ed8;--blue-d:#1e3a8a;--orange:#c2410c;--orange-d:#9a3412;
+      --ink:#14231b;--mut:#4b5d52;
+      --bs-body-color:var(--ink);--bs-body-bg:var(--g50);--bs-border-color:#cfe3d6;
+    }
+    body{font-family:'Prompt',sans-serif;background:var(--g50);color:var(--ink);font-size:15px;line-height:1.55}
+    .text-muted,.small.text-muted{color:var(--mut)!important}
+    a{color:var(--blue)}a:hover{color:var(--blue-d)}
+    h5,h6{color:var(--g800);font-weight:600}
+    /* ปุ่ม: ส้ม = ปุ่มหลัก (เพิ่ม/บันทึก), น้ำเงิน = ปุ่มรอง/ตัวเลือก, แดง = ลบ */
+    .btn{font-weight:500;border-radius:10px}
+    .btn-primary{--bs-btn-bg:var(--orange);--bs-btn-border-color:var(--orange);--bs-btn-hover-bg:var(--orange-d);--bs-btn-hover-border-color:var(--orange-d);--bs-btn-active-bg:var(--orange-d);--bs-btn-disabled-bg:var(--orange);--bs-btn-color:#fff;--bs-btn-hover-color:#fff}
+    .btn-success{--bs-btn-bg:var(--blue);--bs-btn-border-color:var(--blue);--bs-btn-hover-bg:var(--blue-d);--bs-btn-hover-border-color:var(--blue-d);--bs-btn-color:#fff;--bs-btn-hover-color:#fff}
+    .btn-outline-primary,.btn-outline-secondary{--bs-btn-color:var(--blue);--bs-btn-border-color:var(--blue);--bs-btn-hover-bg:var(--blue);--bs-btn-hover-border-color:var(--blue);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--blue-d);--bs-btn-active-color:#fff}
+    .btn-outline-success{--bs-btn-color:var(--orange);--bs-btn-border-color:var(--orange);--bs-btn-hover-bg:var(--orange);--bs-btn-hover-border-color:var(--orange);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--orange-d);--bs-btn-active-color:#fff}
+    .btn-outline-danger{--bs-btn-color:#b91c1c;--bs-btn-border-color:#b91c1c}
+    .btn-light{--bs-btn-bg:#fff;--bs-btn-border-color:#b8cfc0;--bs-btn-color:var(--g800)}
+    .btn:focus-visible,.form-control:focus,.form-select:focus{box-shadow:0 0 0 .25rem rgba(29,78,216,.25);border-color:var(--blue)}
+    .btn-check:checked+.btn-outline-success{background:var(--g700);border-color:var(--g700);color:#fff}
+    /* โครงหน้า */
+    .side{width:250px;background:linear-gradient(180deg,var(--g800),var(--g900));color:#fff;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:1030;transition:transform .2s}
+    .side .nav-link{color:#e4f5ea;border-radius:10px;padding:.55rem .8rem;display:flex;gap:.65rem;align-items:center;font-size:14.5px}
+    .side .nav-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .side .nav-link.active{background:#fff;color:var(--g800);font-weight:600}
+    .side .btn-outline-light{--bs-btn-color:#fff;--bs-btn-border-color:#fff}
+    .mark{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--g800);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21px;border:3px solid #f59e0b}
+    .main{margin-left:250px;min-height:100vh}
+    .top{background:#fff;border-bottom:3px solid var(--g700);position:sticky;top:0;z-index:1020}
+    .top h5{font-size:19px}
+    .thumb{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--g100)}
+    .card{border:1px solid #d6e8dc;border-radius:14px;box-shadow:0 1px 4px rgba(15,61,36,.08);background:#fff}
+    .stat{border-left:5px solid var(--g700)}
+    .stat .n{font-size:30px;font-weight:600;color:var(--g800)}
+    .table{--bs-table-color:var(--ink)}
+    .table>:not(caption)>*>*{padding:.5rem .65rem}
+    .table-light{--bs-table-bg:var(--g100);--bs-table-color:var(--g900)}
+    .table thead th{font-weight:600;color:var(--g900);white-space:nowrap}
+    .table-hover>tbody>tr:hover>*{--bs-table-hover-bg:#eaf6ee}
+    .nav-pills .nav-link{color:var(--g800);background:#fff;border:1px solid #cfe3d6;font-weight:500}
+    .nav-pills .nav-link.active{background:var(--g700);color:#fff;border-color:var(--g700)}
+    .nav-tabs .nav-link{color:var(--g800)}.nav-tabs .nav-link.active{color:var(--g900);font-weight:600;border-bottom-color:#fff;border-top:3px solid var(--g700)}
+    .form-control,.form-select{border-color:#b8cfc0;color:var(--ink)}
+    .form-label{font-weight:500;color:var(--g900)}
+    .modal-header{background:var(--g800);color:#fff}.modal-header .btn-close{filter:invert(1)}
+    .tt td{min-width:150px;vertical-align:top}
+    .att-btn .btn{padding:.2rem .7rem;font-size:14px}
+    .progress-bar{background:var(--orange)}
+    .badge{font-size:.8rem;font-weight:500}
+    #login{position:fixed;inset:0;background:linear-gradient(135deg,var(--g900),var(--g700));z-index:3000;display:flex;align-items:center;justify-content:center}
+    #login .card{border-top:6px solid #f59e0b}
+    #busy{position:fixed;inset:0;background:rgba(255,255,255,.65);z-index:2900;display:none;align-items:center;justify-content:center}
+    /* เอกสารพิมพ์ */
+    .paper{font-family:'Sarabun','TH Sarabun New',sans-serif;font-size:15px;color:#000;background:#fff;width:210mm;max-width:100%;margin:0 auto;padding:12mm 14mm}
+    .paper h2{font-size:20px;text-align:center;margin:0;color:#000}.paper h3{font-size:17px;text-align:center;margin:0 0 6px;color:#000}
+    .paper .sub{text-align:center;margin-bottom:8px}
+    .pt{width:100%;border-collapse:collapse;margin:6px 0}
+    .pt th,.pt td{border:1px solid #000;padding:2px 5px;font-size:14px;vertical-align:middle;color:#000}
+    .pt th{text-align:center;background:#f0f0f0}
+    .c{text-align:center}.r{text-align:right}
+    .sig{display:flex;justify-content:space-around;margin-top:34px;text-align:center}
+    .sig div{min-width:200px}
+    .pg{page-break-after:always}.pg:last-child{page-break-after:auto}
+    .land{width:297mm}
+    #printArea{display:none}
+    @media(max-width:991px){.side{transform:translateX(-100%)}.side.open{transform:none}.main{margin-left:0}}
+    @media print{
+      body{background:#fff}.side,.main,.modal,.modal-backdrop,#login,#busy,.toast-container{display:none!important}
+      #printArea{display:block!important}.paper{width:auto;padding:0;margin:0}
+      @page{size:A4;margin:12mm}
+    }
+  </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#"><span class="mark">น</span>ระบบบริหารข้อมูลนักเรียน</a>
-<div><a class="l" href="#features">ความสามารถ</a><a class="l" href="#install">ติดตั้ง</a><a class="l" href="#privacy">ข้อมูลส่วนบุคคล</a></div></div></nav>
+<div id="login">
+  <div class="card p-4" style="width:360px">
+    <div class="d-flex gap-2 align-items-center mb-3">
+      <div class="mark">น</div>
+      <div><div class="fw-semibold">ระบบบริหารข้อมูลนักเรียน</div><div class="small text-muted" id="loginSchool">โรงเรียนบ้านนาสวรรค์</div></div>
+    </div>
+    <input id="lu" class="form-control mb-2" placeholder="ชื่อผู้ใช้" autocomplete="username">
+    <input id="lp" type="password" class="form-control mb-2" placeholder="รหัสผ่าน" autocomplete="current-password">
+    <div id="le" class="text-danger small mb-2"></div>
+    <button class="btn btn-primary w-100" id="lb">เข้าสู่ระบบ</button>
+    <div class="small text-muted mt-3">ครั้งแรก: admin / admin1234 (ระบบจะให้เปลี่ยนรหัสทันที)</div>
+  </div>
+</div>
+<div id="busy"><div class="spinner-border text-primary"></div></div>
 
-<header class="hero"><div class="wrap">
-<h1>ระบบบริหารข้อมูลนักเรียน<br>สำหรับโรงเรียนในสังกัด สพฐ.</h1>
-<p>ทะเบียนนักเรียน เช็คชื่อ ผลการเรียน คุณลักษณะ ดูแลช่วยเหลือ การเงิน และเอกสาร ปพ.1–ปพ.7 ในระบบเดียว ใช้ Google Sheets เป็นฐานข้อมูล ไม่ต้องเช่าเซิร์ฟเวอร์</p>
-<a class="btn o" id="openApp" href="#install">เปิดใช้งานระบบ</a>
-<a class="btn b" id="repo" href="#install">ดูโค้ดบน GitHub</a>
-<a class="btn w" href="#install">วิธีติดตั้ง 5 ขั้นตอน</a>
-<div class="chips"><span>Google Sheets</span><span>Apps Script</span><span>Google Drive</span><span>Bootstrap 5</span><span>ใช้ฟรี</span></div>
-</div></header>
+<aside class="side p-3" id="side">
+  <div class="d-flex gap-2 align-items-center mb-3">
+    <div class="mark">น</div>
+    <div><div class="small fw-semibold">ระบบบริหารข้อมูลนักเรียน</div><div style="font-size:12px;opacity:.8" id="schoolName"></div></div>
+  </div>
+  <nav class="nav flex-column gap-1" id="nav"></nav>
+  <div class="mt-4 pt-3 border-top border-secondary small">
+    <div id="me" class="mb-2"></div>
+    <button class="btn btn-sm btn-outline-light w-100" id="logout">ออกจากระบบ</button>
+  </div>
+</aside>
 
-<section id="features"><div class="wrap"><h2>ความสามารถของระบบ</h2><p class="lead">ครอบคลุมงานทะเบียนและงานวิชาการของโรงเรียนประถมและอนุบาล</p>
-<div class="grid">
-<div class="card"><div class="ic">📥</div><h3>นำเข้าจาก Excel</h3><p>อ่านไฟล์รายชื่อนักเรียนจาก DMC/สพฐ. ตรวจรายชื่อซ้ำและข้อมูลไม่ครบ แสดงตัวอย่างก่อนนำเข้า</p></div>
-<div class="card"><div class="ic">🗂️</div><h3>ทะเบียนและประวัติ</h3><p>ข้อมูลส่วนตัว ครอบครัว ที่อยู่ รับสมัครเข้าเรียน ย้ายเข้า-ออก และสถานะการศึกษา</p></div>
-<div class="card"><div class="ic">📚</div><h3>วิชาการและผลการเรียน</h3><p>รายวิชา ตารางเรียน ตารางสอน ลงทะเบียน บันทึกคะแนน คำนวณเกรดและเกรดเฉลี่ยสะสม</p></div>
-<div class="card"><div class="ic">✅</div><h3>เช็คชื่อและพฤติกรรม</h3><p>มา ขาด ลา สาย บันทึกทั้งห้องในคลิกเดียว คะแนนจิตพิสัย และการให้คำปรึกษา</p></div>
-<div class="card"><div class="ic">🌟</div><h3>คุณลักษณะอันพึงประสงค์</h3><p>ประเมิน 8 ประการ อ่าน คิดวิเคราะห์ เขียน และกิจกรรมพัฒนาผู้เรียน</p></div>
-<div class="card"><div class="ic">❤️</div><h3>ดูแลช่วยเหลือนักเรียน</h3><p>คัดกรองสุขภาพ จิตใจ ครอบครัว เศรษฐกิจ การเรียน การเดินทาง พร้อมวันนัดติดตามเคส</p></div>
-<div class="card"><div class="ic">💰</div><h3>การเงินและทุน</h3><p>เก็บเงินทั้งห้อง ทุนการศึกษา รับชำระ ออกเลขที่ใบเสร็จอัตโนมัติ</p></div>
-<div class="card"><div class="ic">📣</div><h3>สื่อสารกับผู้ปกครอง</h3><p>ประกาศ และข้อความสรุปเวลาเรียน/เกรดของนักเรียนแต่ละคน คัดลอกส่งทาง LINE</p></div>
-<div class="card"><div class="ic">🖨️</div><h3>เอกสารและรายงาน</h3><p>ใบรายชื่อ ใบรับรอง ปพ.1–ปพ.7 รายงานผลการเรียน และสถิติสำหรับผู้บริหาร</p></div>
-</div></div></section>
+<div class="main">
+  <header class="top px-3 py-2 d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-light d-lg-none" id="burger"><i class="bi bi-list"></i></button>
+      <h5 class="m-0" id="title"></h5>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      <label class="small text-muted">ปีการศึกษา</label><select id="yearSel" class="form-select form-select-sm" style="width:90px"></select>
+      <label class="small text-muted">ภาคเรียน</label><select id="termSel" class="form-select form-select-sm" style="width:70px"><option>1</option><option>2</option></select>
+    </div>
+  </header>
+  <div id="notice" class="px-3 pt-3"></div>
+  <main id="view" class="p-3"></main>
+</div>
 
-<section id="install" class="alt"><div class="wrap"><h2>ติดตั้งภายใน 10 นาที</h2><p class="lead">ไม่ต้องเขียนโค้ด ใช้บัญชี Google ของโรงเรียน</p>
-<ol class="steps">
-<li>สร้าง <b>Google Sheets</b> ใหม่ แล้วเปิดเมนู <code>ส่วนขยาย → Apps Script</code></li>
-<li>คัดลอกไฟล์จากโฟลเดอร์ <code>gas/</code> ในที่เก็บนี้ ได้แก่ <code>Code.gs</code> และไฟล์ HTML 3 ไฟล์ <code>Index</code> <code>App</code> <code>Docs</code> (ตั้งชื่อไฟล์ให้ตรง)</li>
-<li>กด <code>ทำให้ใช้งาน → เว็บแอป</code> เลือก Execute as: <b>Me</b> แล้วอนุญาตสิทธิ์ Sheets และ Drive</li>
-<li>เปิดลิงก์เว็บแอป ระบบสร้างชีตและวิชาเริ่มต้นให้เอง เข้าสู่ระบบด้วย <code>admin</code> / <code>admin1234</code> แล้วเปลี่ยนรหัสผ่านทันที</li>
-<li>เมนู <b>นำเข้าจาก Excel</b> เลือกไฟล์รายชื่อนักเรียน ตรวจตัวอย่าง แล้วกดนำเข้า</li>
-</ol>
-<p style="margin-top:20px"><a class="btn o" href="gas/Code.gs">ดาวน์โหลด Code.gs</a><a class="btn b" href="gas/">เปิดโฟลเดอร์ gas/</a></p>
-</div></section>
+<div class="modal fade" id="m" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable" id="mDlg">
+    <div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title" id="mTitle"></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="mBody"></div>
+      <div class="modal-footer" id="mFoot"></div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:3100"><div id="toast" class="toast align-items-center border-0" role="alert"><div class="d-flex"><div class="toast-body" id="toastBody"></div></div></div></div>
+<datalist id="stuList"></datalist>
+<div id="printArea"></div>
 
-<section id="privacy"><div class="wrap"><h2>ข้อมูลส่วนบุคคลและข้อจำกัด</h2><p class="lead">ข้อมูลนักเรียนเป็นข้อมูลของเด็ก ควรใช้งานด้วยความระมัดระวัง</p>
-<div class="note"><b>ก่อนใช้งานจริงโปรดทราบ</b><ul style="margin:8px 0 0">
-<li>ระบบไม่นำเข้าเลขประจำตัวประชาชนโดยค่าเริ่มต้น ต้องเลือกเปิดเอง</li>
-<li>รูปนักเรียนเก็บในชีตส่วนตัว ไม่แชร์ลิงก์สาธารณะ แชร์ไฟล์ Google Sheets เฉพาะผู้ที่เกี่ยวข้อง</li>
-<li>แบบ ปพ. ในระบบเป็นแบบจัดหน้าภายใน ฉบับทางการต้องคัดลงแบบพิมพ์ที่ สพฐ. กำหนด</li>
-<li>ไม่ควรเก็บข้อมูลจริงในที่เก็บ GitHub สาธารณะ เก็บเฉพาะโค้ด</li></ul></div>
-<h2 style="margin-top:40px">บทบาทผู้ใช้</h2>
-<table><tr><th>บทบาท</th><th>สิทธิ์</th></tr>
-<tr><td>ผู้ดูแลระบบ</td><td>ทุกเมนู รวมตั้งค่าและผู้ใช้</td></tr><tr><td>งานทะเบียน</td><td>ทะเบียน นำเข้า รับสมัคร ย้ายเข้า-ออก วิชาการ</td></tr>
-<tr><td>ครู</td><td>เช็คชื่อ ผลการเรียน คุณลักษณะ พฤติกรรม ดูแลช่วยเหลือ</td></tr><tr><td>การเงิน</td><td>รายการเก็บเงิน ทุน ใบเสร็จ</td></tr><tr><td>ผู้บริหาร</td><td>ดูข้อมูลและรายงานอย่างเดียว</td></tr></table>
-</div></section>
-
-<footer><div class="wrap">ระบบบริหารข้อมูลนักเรียน • พัฒนาสำหรับโรงเรียนบ้านนาสวรรค์และโรงเรียนในสังกัด สพฐ. • เผยแพร่เป็นโอเพนซอร์ส</div></footer>
-
-<script>
-// ใส่ลิงก์จริงของคุณตรงนี้ (เว้นว่างไว้ ปุ่มจะเลื่อนไปที่ส่วนติดตั้ง)
-const APP_URL  = 'https://script.google.com/macros/s/AKfycbwfVGDY90FTRWOOH6WbVtDiptDna5webW-knlB3GOJoR1KD2B6H0XSg3JH2ioxwvJX3mg/exec';   // เช่น https://script.google.com/macros/s/xxxx/exec
-const REPO_URL = 'https://kknsgo99.github.io/bannasawanschool/';   // เช่น https://github.com/ชื่อผู้ใช้/student-system
-if (APP_URL)  { const a = document.getElementById('openApp'); a.href = APP_URL; a.target = '_blank'; a.rel = 'noopener'; }
-if (REPO_URL) { const a = document.getElementById('repo');    a.href = REPO_URL; a.target = '_blank'; a.rel = 'noopener'; }
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<?!= include('App') ?>
+<?!= include('Docs') ?>
 </body>
 </html>
