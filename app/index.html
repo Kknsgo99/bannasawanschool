@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+  <title>ระบบบริหารข้อมูลนักเรียน</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --g900:#0f3d24;--g800:#14532d;--g700:#15803d;--g100:#dcfce7;--g50:#f0f8f3;
+      --blue:#1d4ed8;--blue-d:#1e3a8a;--orange:#c2410c;--orange-d:#9a3412;
+      --ink:#14231b;--mut:#4b5d52;
+      --bs-body-color:var(--ink);--bs-body-bg:var(--g50);--bs-border-color:#cfe3d6;
+    }
+    body{font-family:'Prompt',sans-serif;background:var(--g50);color:var(--ink);font-size:15px;line-height:1.55}
+    .text-muted,.small.text-muted{color:var(--mut)!important}
+    a{color:var(--blue)}a:hover{color:var(--blue-d)}
+    h5,h6{color:var(--g800);font-weight:600}
+    /* ปุ่ม: ส้ม = ปุ่มหลัก (เพิ่ม/บันทึก), น้ำเงิน = ปุ่มรอง/ตัวเลือก, แดง = ลบ */
+    .btn{font-weight:500;border-radius:10px}
+    .btn-primary{--bs-btn-bg:var(--orange);--bs-btn-border-color:var(--orange);--bs-btn-hover-bg:var(--orange-d);--bs-btn-hover-border-color:var(--orange-d);--bs-btn-active-bg:var(--orange-d);--bs-btn-disabled-bg:var(--orange);--bs-btn-color:#fff;--bs-btn-hover-color:#fff}
+    .btn-success{--bs-btn-bg:var(--blue);--bs-btn-border-color:var(--blue);--bs-btn-hover-bg:var(--blue-d);--bs-btn-hover-border-color:var(--blue-d);--bs-btn-color:#fff;--bs-btn-hover-color:#fff}
+    .btn-outline-primary,.btn-outline-secondary{--bs-btn-color:var(--blue);--bs-btn-border-color:var(--blue);--bs-btn-hover-bg:var(--blue);--bs-btn-hover-border-color:var(--blue);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--blue-d);--bs-btn-active-color:#fff}
+    .btn-outline-success{--bs-btn-color:var(--orange);--bs-btn-border-color:var(--orange);--bs-btn-hover-bg:var(--orange);--bs-btn-hover-border-color:var(--orange);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--orange-d);--bs-btn-active-color:#fff}
+    .btn-outline-danger{--bs-btn-color:#b91c1c;--bs-btn-border-color:#b91c1c}
+    .btn-light{--bs-btn-bg:#fff;--bs-btn-border-color:#b8cfc0;--bs-btn-color:var(--g800)}
+    .btn:focus-visible,.form-control:focus,.form-select:focus{box-shadow:0 0 0 .25rem rgba(29,78,216,.25);border-color:var(--blue)}
+    .btn-check:checked+.btn-outline-success{background:var(--g700);border-color:var(--g700);color:#fff}
+    /* โครงหน้า */
+    .side{width:250px;background:linear-gradient(180deg,var(--g800),var(--g900));color:#fff;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:1030;transition:transform .2s}
+    .side .nav-link{color:#e4f5ea;border-radius:10px;padding:.55rem .8rem;display:flex;gap:.65rem;align-items:center;font-size:14.5px}
+    .side .nav-link:hover{background:rgba(255,255,255,.12);color:#fff}
+    .side .nav-link.active{background:#fff;color:var(--g800);font-weight:600}
+    .side .btn-outline-light{--bs-btn-color:#fff;--bs-btn-border-color:#fff}
+    .mark{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--g800);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21px;border:3px solid #f59e0b}
+    .main{margin-left:250px;min-height:100vh}
+    .top{background:#fff;border-bottom:3px solid var(--g700);position:sticky;top:0;z-index:1020}
+    .top h5{font-size:19px}
+    .thumb{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--g100)}
+    .card{border:1px solid #d6e8dc;border-radius:14px;box-shadow:0 1px 4px rgba(15,61,36,.08);background:#fff}
+    .stat{border-left:5px solid var(--g700)}
+    .stat .n{font-size:30px;font-weight:600;color:var(--g800)}
+    .table{--bs-table-color:var(--ink)}
+    .table>:not(caption)>*>*{padding:.5rem .65rem}
+    .table-light{--bs-table-bg:var(--g100);--bs-table-color:var(--g900)}
+    .table thead th{font-weight:600;color:var(--g900);white-space:nowrap}
+    .table-hover>tbody>tr:hover>*{--bs-table-hover-bg:#eaf6ee}
+    .nav-pills .nav-link{color:var(--g800);background:#fff;border:1px solid #cfe3d6;font-weight:500}
+    .nav-pills .nav-link.active{background:var(--g700);color:#fff;border-color:var(--g700)}
+    .nav-tabs .nav-link{color:var(--g800)}.nav-tabs .nav-link.active{color:var(--g900);font-weight:600;border-bottom-color:#fff;border-top:3px solid var(--g700)}
+    .form-control,.form-select{border-color:#b8cfc0;color:var(--ink)}
+    .form-label{font-weight:500;color:var(--g900)}
+    .modal-header{background:var(--g800);color:#fff}.modal-header .btn-close{filter:invert(1)}
+    .tt td{min-width:150px;vertical-align:top}
+    .att-btn .btn{padding:.2rem .7rem;font-size:14px}
+    .progress-bar{background:var(--orange)}
+    .badge{font-size:.8rem;font-weight:500}
+    #login{position:fixed;inset:0;background:linear-gradient(135deg,var(--g900),var(--g700));z-index:3000;display:flex;align-items:center;justify-content:center}
+    #login .card{border-top:6px solid #f59e0b}
+    #busy{position:fixed;inset:0;background:rgba(255,255,255,.65);z-index:2900;display:none;align-items:center;justify-content:center}
+    /* เอกสารพิมพ์ */
+    .paper{font-family:'Sarabun','TH Sarabun New',sans-serif;font-size:15px;color:#000;background:#fff;width:210mm;max-width:100%;margin:0 auto;padding:12mm 14mm}
+    .paper h2{font-size:20px;text-align:center;margin:0;color:#000}.paper h3{font-size:17px;text-align:center;margin:0 0 6px;color:#000}
+    .paper .sub{text-align:center;margin-bottom:8px}
+    .pt{width:100%;border-collapse:collapse;margin:6px 0}
+    .pt th,.pt td{border:1px solid #000;padding:2px 5px;font-size:14px;vertical-align:middle;color:#000}
+    .pt th{text-align:center;background:#f0f0f0}
+    .c{text-align:center}.r{text-align:right}
+    .sig{display:flex;justify-content:space-around;margin-top:34px;text-align:center}
+    .sig div{min-width:200px}
+    .pg{page-break-after:always}.pg:last-child{page-break-after:auto}
+    .land{width:297mm}
+    #printArea{display:none}
+    @media(max-width:991px){.side{transform:translateX(-100%)}.side.open{transform:none}.main{margin-left:0}}
+    @media print{
+      body{background:#fff}.side,.main,.modal,.modal-backdrop,#login,#busy,.toast-container{display:none!important}
+      #printArea{display:block!important}.paper{width:auto;padding:0;margin:0}
+      @page{size:A4;margin:12mm}
+    }
+  </style>
+</head>
+<body>
+<div id="gasSetup" style="display:none;position:fixed;inset:0;z-index:4000;background:rgba(15,61,36,.92);align-items:center;justify-content:center;padding:16px">
+  <div class="card p-4" style="max-width:520px;width:100%;border-top:6px solid #f59e0b">
+    <h5>เชื่อมต่อ Google Apps Script</h5>
+    <p class="small text-muted">วาง URL เว็บแอปที่ได้จากการ Deploy (ลงท้ายด้วย /exec) ระบบจะจำไว้ในเบราว์เซอร์เครื่องนี้</p>
+    <input id="gasUrl" class="form-control mb-2" placeholder="https://script.google.com/macros/s/.../exec">
+    <div id="gasMsg" class="small mb-2"></div><button id="gasSave" class="btn btn-primary">ทดสอบและบันทึก</button>
+  </div></div>
+<div id="login">
+  <div class="card p-4" style="width:360px">
+    <div class="d-flex gap-2 align-items-center mb-3">
+      <div class="mark">น</div>
+      <div><div class="fw-semibold">ระบบบริหารข้อมูลนักเรียน</div><div class="small text-muted" id="loginSchool">โรงเรียนบ้านนาสวรรค์</div></div>
+    </div>
+    <input id="lu" class="form-control mb-2" placeholder="ชื่อผู้ใช้" autocomplete="username">
+    <input id="lp" type="password" class="form-control mb-2" placeholder="รหัสผ่าน" autocomplete="current-password">
+    <div id="le" class="text-danger small mb-2"></div>
+    <button class="btn btn-primary w-100" id="lb">เข้าสู่ระบบ</button>
+    <div class="small text-muted mt-3">ครั้งแรก: admin / admin1234 (ระบบจะให้เปลี่ยนรหัสทันที)</div>
+  </div>
+</div>
+<div id="busy"><div class="spinner-border text-primary"></div></div>
+
+<aside class="side p-3" id="side">
+  <div class="d-flex gap-2 align-items-center mb-3">
+    <div class="mark">น</div>
+    <div><div class="small fw-semibold">ระบบบริหารข้อมูลนักเรียน</div><div style="font-size:12px;opacity:.8" id="schoolName"></div></div>
+  </div>
+  <nav class="nav flex-column gap-1" id="nav"></nav>
+  <div class="mt-4 pt-3 border-top border-secondary small">
+    <div id="me" class="mb-2"></div>
+    <button class="btn btn-sm btn-outline-light w-100" id="logout">ออกจากระบบ</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="top px-3 py-2 d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-light d-lg-none" id="burger"><i class="bi bi-list"></i></button>
+      <h5 class="m-0" id="title"></h5>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      <label class="small text-muted">ปีการศึกษา</label><select id="yearSel" class="form-select form-select-sm" style="width:90px"></select>
+      <label class="small text-muted">ภาคเรียน</label><select id="termSel" class="form-select form-select-sm" style="width:70px"><option>1</option><option>2</option></select>
+    </div>
+  </header>
+  <div id="notice" class="px-3 pt-3"></div>
+  <main id="view" class="p-3"></main>
+</div>
+
+<div class="modal fade" id="m" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable" id="mDlg">
+    <div class="modal-content">
+      <div class="modal-header"><h6 class="modal-title" id="mTitle"></h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="mBody"></div>
+      <div class="modal-footer" id="mFoot"></div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:3100"><div id="toast" class="toast align-items-center border-0" role="alert"><div class="d-flex"><div class="toast-body" id="toastBody"></div></div></div></div>
+<datalist id="stuList"></datalist>
+<div id="printArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="config.js"></script>
+<script src="gas-shim.js"></script>
+<script src="app.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>
