@@ -539,7 +539,7 @@ function pCom(tab = 'news') {
 function pSet(tab = 'cfg') {
   $('#view').innerHTML = tabsHtml([['cfg', 'ข้อมูลโรงเรียน'], ['usr', 'ผู้ใช้งาน'], ['sec', 'ความปลอดภัย / สำรองข้อมูล']], tab) + '<div id="sub"></div>'; bindTabs(pSet);
   if (tab === 'cfg') {
-    const F = [['schoolName', 'ชื่อโรงเรียน'], ['schoolCode', 'รหัสโรงเรียน 8 หลัก'], ['area', 'สังกัดเขตพื้นที่การศึกษา'], ['address', 'ที่อยู่โรงเรียน'], ['director', 'ผู้อำนวยการ'], ['registrar', 'นายทะเบียน'],
+    const F = [['schoolName', 'ชื่อโรงเรียน'], ['schoolCode', 'รหัสโรงเรียน 8 หลัก'], ['area', 'สังกัดเขตพื้นที่การศึกษา'], ['address', 'ที่อยู่โรงเรียน'], ['district', 'อำเภอ/เขต (ใช้ในใบรับรอง)'], ['province', 'จังหวัด (ใช้ในใบรับรอง)'], ['director', 'ผู้อำนวยการ'], ['registrar', 'นายทะเบียน'],
       ['year', 'ปีการศึกษาปัจจุบัน'], ['term', 'ภาคเรียนปัจจุบัน'], ['w1', 'คะแนนเต็มระหว่างภาค'], ['w2', 'คะแนนเต็มปลายภาค'], ['periods', 'จำนวนคาบเรียน/วัน']];
     $('#sub').innerHTML = `<div class="card p-3"><div class="row g-2">${F.map(([k, l]) => fld({ k, l }, S.cfg[k])).join('')}</div><button class="btn btn-primary mt-3" id="cs" style="max-width:160px">บันทึก</button></div>`;
     $('#cs').onclick = async () => { const c = readF(F.map(([k, l]) => ({ k, l }))); if (+c.w1 + +c.w2 !== 100) return toast('คะแนนระหว่างภาค + ปลายภาค ต้องรวมเป็น 100', 'warning');
